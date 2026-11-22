@@ -21,6 +21,7 @@ in {
       self.nixosModules.home-manager
       self.nixosModules.sops-nix
       inputs.sops-nix.nixosModules.sops
+      self.nixosModules.allowGtk2
       {
         nixpkgs.config.allowUnfree = true;
         nixpkgs.config.rocmSupport = true;
