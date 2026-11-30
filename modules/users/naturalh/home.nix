@@ -13,9 +13,10 @@ in {
     ...
   }: let
     dotnet = with pkgs.dotnetCorePackages;
-      combinePackages (with pkgs; [
-        dotnet-sdk
-        dotnet-sdk_10
+      combinePackages (with pkgs.dotnetCorePackages; [
+        sdk_8_0-bin
+        sdk_10_0-bin
+        sdk_11_0-bin
       ]);
   in {
     imports = [
