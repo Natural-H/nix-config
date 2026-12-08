@@ -28,6 +28,8 @@
       registry = lib.mapAttrs (_: flake: {inherit flake;}) flakeInputs;
     };
 
+    time.timeZone = "America/Mexico_City";
+
     nixpkgs.config.allowUnfree = true; # Allow unfree packages
     nixpkgs.hostPlatform = {system = "x86_64-linux";};
 
