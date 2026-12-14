@@ -39,7 +39,7 @@
       enable = true;
       defaultUser = "naturalh";
       startMenuLaunchers = true;
-      docker-desktop.enable = true;
+      docker-desktop.enable = false;
     };
 
     users.groups.kubeadmin.members = ["naturalh"];
@@ -61,7 +61,6 @@
 
     environment = {
       systemPackages = with pkgs; [
-        # Add your system packages here
         git
         lazygit
         htop
@@ -71,6 +70,7 @@
         xdg-utils
         wsl-open
         seahorse
+        wget
       ];
       variables = {
         BROWSER = "wsl-open";
@@ -97,7 +97,7 @@
       forgejo-runner = {
         instances = {
           default = {
-            enable = true;
+            enable = false;
             secrets = {
               server.connections = {
                 default = {
@@ -140,32 +140,6 @@
           };
         };
       };
-
-      # gitea-actions-runner = {
-      #   package = pkgs.forgejo-runner;
-      #   instances = {
-      #     "naturalh@git-naturalh-dev" = {
-      #       enable = true;
-      #       url = "https://git.naturalh.dev";
-      #       tokenFile = config.sops.secrets.forgejo-naturalh-token.path;
-      #       name = config.networking.hostName;
-      #       labels = [
-      #         "ubuntu-latest:docker://ghcr.io/catthehacker/ubuntu:act-24.04"
-      #       ];
-
-      #       settings = {
-      #         runner = {
-      #           capacity = 4;
-      #         };
-
-      #         container = {
-      #           docker_host = "automount";
-      #           # enable_ipv6 = true;
-      #         };
-      #       };
-      #     };
-      #   };
-      # };
     };
   };
 }
