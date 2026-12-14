@@ -243,7 +243,7 @@
     services.forgejo-runner = {
       instances = {
         default = {
-          enable = true;
+          enable = false;
           secrets = {
             server.connections = {
               default = {
